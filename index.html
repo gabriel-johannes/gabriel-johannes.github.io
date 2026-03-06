@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gabriel Johannes | Cybersecurity Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050a0e;
+      --bg2: #0a1520;
+      --bg3: #0d1f2d;
+      --accent: #00ff88;
+      --accent2: #00cfff;
+      --accent3: #ff4757;
+      --text: #c8d6e5;
+      --text-dim: #5a7a8a;
+      --border: #1a3a4a;
+      --mono: 'Share Tech Mono', monospace;
+      --sans: 'Rajdhani', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Scanline overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,255,136,0.015) 2px,
+        rgba(0,255,136,0.015) 4px
+      );
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Grid background */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-image:
+        linear-gradient(rgba(0,207,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,207,255,0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; width: 100%;
+      background: rgba(5,10,14,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+
+    .nav-logo {
+      font-family: var(--mono);
+      color: var(--accent);
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+    }
+
+    .nav-logo span { color: var(--text-dim); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 2rem 2rem;
+      z-index: 1;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      width: 100%;
+    }
+
+    .hero-tag {
+      font-family: var(--mono);
+      color: var(--accent);
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.2s forwards;
+    }
+
+    .hero-name {
+      font-family: var(--sans);
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -1px;
+      color: #fff;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.4s forwards;
+    }
+
+    .hero-name .highlight {
+      color: transparent;
+      -webkit-text-stroke: 1px var(--accent);
+    }
+
+    .hero-subtitle {
+      font-family: var(--mono);
+      color: var(--accent2);
+      font-size: 1rem;
+      margin-top: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.6s forwards;
+    }
+
+    .hero-desc {
+      color: var(--text-dim);
+      font-size: 1.05rem;
+      margin-top: 1.5rem;
+      max-width: 560px;
+      font-weight: 300;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.8s forwards;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.6s 1s forwards;
+    }
+
+    .btn {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.75rem 1.75rem;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      background: transparent;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: var(--accent);
+      transition: left 0.2s;
+      z-index: -1;
+    }
+
+    .btn:hover { color: var(--bg); }
+    .btn:hover::before { left: 0; }
+
+    .btn-outline {
+      border-color: var(--border);
+      color: var(--text-dim);
+    }
+
+    .btn-outline::before { background: var(--bg3); }
+    .btn-outline:hover { color: var(--text); }
+
+    /* Status indicator */
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-top: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 1.2s forwards;
+    }
+
+    .status-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .section-num {
+      font-family: var(--mono);
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--text-dim);
+      margin-bottom: 1rem;
+      font-weight: 300;
+      font-size: 1.05rem;
+    }
+
+    .about-text p strong { color: var(--text); font-weight: 600; }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: var(--accent);
+    }
+
+    .stat-num {
+      font-family: var(--mono);
+      font-size: 1.8rem;
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      margin-top: 0.25rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-category {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      transition: border-color 0.2s;
+    }
+
+    .skill-category:hover { border-color: var(--accent); }
+
+    .skill-cat-title {
+      font-family: var(--mono);
+      color: var(--accent2);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      letter-spacing: 1px;
+      transition: all 0.2s;
+    }
+
+    .tag:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      padding: 1.75rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+      text-decoration: none;
+      display: block;
+      color: inherit;
+    }
+
+    .project-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+
+    .project-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .project-card:hover::after { transform: scaleX(1); }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .project-icon {
+      font-size: 1.5rem;
+    }
+
+    .project-status {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      padding: 0.2rem 0.6rem;
+      border: 1px solid;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .status-active { color: var(--accent); border-color: var(--accent); }
+    .status-wip { color: var(--accent2); border-color: var(--accent2); }
+
+    .project-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    .project-desc {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      font-weight: 300;
+      margin-bottom: 1.25rem;
+    }
+
+    .project-techs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tech-tag {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--accent2);
+      background: rgba(0,207,255,0.08);
+      padding: 0.2rem 0.5rem;
+      border-radius: 2px;
+    }
+
+    /* ── CERTIFICATIONS ── */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .cert-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: border-color 0.2s;
+    }
+
+    .cert-card:hover { border-color: var(--accent); }
+
+    .cert-icon {
+      width: 48px; height: 48px;
+      background: rgba(0,255,136,0.08);
+      border: 1px solid rgba(0,255,136,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .cert-name {
+      font-weight: 600;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    .cert-issuer {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      margin-top: 0.2rem;
+      letter-spacing: 1px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--accent);
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: blink 1s step-end infinite;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .about-grid { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo"><span>//</span> gabriel.johannes</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certs</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero" style="max-width:100%; padding-left: 8vw;">
+    <div class="hero-content">
+      <div class="hero-tag">&gt; initialising portfolio_v1.0</div>
+      <h1 class="hero-name">Gabriel<br><span class="highlight">Johannes</span></h1>
+      <div class="hero-subtitle">Cybersecurity | Networks | IT Security</div>
+      <p class="hero-desc">
+        Honours student at NUST specialising in communication networks and cybersecurity.
+        Focused on threat detection, network defence, and building secure IT environments.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn">View Projects</a>
+        <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank" class="btn btn-outline">GitHub Profile</a>
+      </div>
+      <div class="status">
+        <div class="status-dot"></div>
+        Open to internships &amp; entry-level roles — Windhoek, Namibia
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">About Me</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a cybersecurity professional with a <strong>Bachelor's degree in Cybersecurity (2024)</strong> from NUST, currently pursuing my <strong>Honours degree in Communication Networks</strong>.</p>
+        <p>My honours research focuses on <strong>assessing phishing awareness and detection ability</strong> among computer science students — combining my interest in human factors and technical security.</p>
+        <p>I'm passionate about building hands-on skills in <strong>network security, Active Directory environments, and threat detection</strong>, and I'm actively seeking opportunities to apply these skills in a professional SOC or IT security role.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">2024</div>
+          <div class="stat-label">BSc Cybersecurity</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Certifications</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">SOC</div>
+          <div class="stat-label">Career Target</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">NAM</div>
+          <div class="stat-label">Windhoek, Namibia</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Skills &amp; Tools</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-category">
+        <div class="skill-cat-title">// Network Analysis</div>
+        <div class="skill-tags">
+          <span class="tag">Wireshark</span>
+          <span class="tag">Cisco Packet Tracer</span>
+          <span class="tag">TCP/IP</span>
+          <span class="tag">DNS</span>
+          <span class="tag">DHCP</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">// Identity &amp; Access</div>
+        <div class="skill-tags">
+          <span class="tag">Active Directory</span>
+          <span class="tag">Windows Server</span>
+          <span class="tag">Group Policy</span>
+          <span class="tag">AD DS</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">// Operating Systems</div>
+        <div class="skill-tags">
+          <span class="tag">Linux</span>
+          <span class="tag">Windows</span>
+          <span class="tag">VMware</span>
+          <span class="tag">CLI</span>
+        </div>
+      </div>
+      <div class="skill-category">
+        <div class="skill-cat-title">// Security</div>
+        <div class="skill-tags">
+          <span class="tag">Threat Detection</span>
+          <span class="tag">Phishing Analysis</span>
+          <span class="tag">Security Hardening</span>
+          <span class="tag">Incident Response</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Projects</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="projects-grid">
+      <a href="https://github.com/YOUR_GITHUB_USERNAME/Wireshark-Network-Analysis-Lab" target="_blank" class="project-card">
+        <div class="project-top">
+          <span class="project-icon">🦈</span>
+          <span class="project-status status-active">Active</span>
+        </div>
+        <div class="project-name">Wireshark Network Analysis Lab</div>
+        <div class="project-desc">Hands-on packet capture and analysis focused on detecting suspicious and malicious network traffic patterns.</div>
+        <div class="project-techs">
+          <span class="tech-tag">Wireshark</span>
+          <span class="tech-tag">PCAP</span>
+          <span class="tech-tag">TCP/IP</span>
+          <span class="tech-tag">Threat Detection</span>
+        </div>
+      </a>
+      <a href="https://github.com/YOUR_GITHUB_USERNAME/Active-Directory-Home-Lab" target="_blank" class="project-card">
+        <div class="project-top">
+          <span class="project-icon">🖥️</span>
+          <span class="project-status status-active">Active</span>
+        </div>
+        <div class="project-name">Active Directory Home Lab</div>
+        <div class="project-desc">Full enterprise AD environment built in VMware — covering AD DS, GPO configuration, domain joining, and security hardening.</div>
+        <div class="project-techs">
+          <span class="tech-tag">Windows Server</span>
+          <span class="tech-tag">AD DS</span>
+          <span class="tech-tag">GPO</span>
+          <span class="tech-tag">VMware</span>
+        </div>
+      </a>
+      <a href="https://github.com/YOUR_GITHUB_USERNAME/Phishing-Awareness-Research" target="_blank" class="project-card">
+        <div class="project-top">
+          <span class="project-icon">🔬</span>
+          <span class="project-status status-wip">In Progress</span>
+        </div>
+        <div class="project-name">Phishing Awareness Research</div>
+        <div class="project-desc">Honours research assessing phishing awareness and detection ability among computer science students at NUST.</div>
+        <div class="project-techs">
+          <span class="tech-tag">Research</span>
+          <span class="tech-tag">Phishing</span>
+          <span class="tech-tag">Security Awareness</span>
+        </div>
+      </a>
+      <a href="https://github.com/YOUR_GITHUB_USERNAME/Cisco-Packet-Tracer-Labs" target="_blank" class="project-card">
+        <div class="project-top">
+          <span class="project-icon">📡</span>
+          <span class="project-status status-wip">Coming Soon</span>
+        </div>
+        <div class="project-name">Cisco Packet Tracer Labs</div>
+        <div class="project-desc">Network topology design and configuration labs covering routing, switching, VLANs, and network troubleshooting.</div>
+        <div class="project-techs">
+          <span class="tech-tag">Cisco</span>
+          <span class="tech-tag">Routing</span>
+          <span class="tech-tag">Switching</span>
+          <span class="tech-tag">VLANs</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Certifications</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-icon">🛡️</div>
+        <div>
+          <div class="cert-name">Fortinet Certified Fundamentals in Cybersecurity</div>
+          <div class="cert-issuer">// Fortinet</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🔐</div>
+        <div>
+          <div class="cert-name">Fortinet Certified Associate in Cybersecurity</div>
+          <div class="cert-issuer">// Fortinet</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Gabriel Johannes &nbsp;|&nbsp; Windhoek, Namibia &nbsp;|&nbsp;
+      <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank">GitHub</a> &nbsp;|&nbsp;
+      <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+    </p>
+    <p style="margin-top:0.5rem; color: #2a4a5a;">// built with HTML · CSS · hustle</p>
+  </footer>
+
+</body>
+</html>
